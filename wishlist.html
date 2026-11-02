@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="View and manage the styles saved to your Dress Store wishlist." />
+    <title>Your Wishlist | Dress Store</title>
+    <meta property="og:title" content="Your Wishlist | Dress Store" />
+    <meta property="og:description" content="Keep your favourite Dress Store styles together." />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav-wrap">
+        <a class="logo" href="index.html" aria-label="Dress Store home">Dress<span>Store</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="dressing.html">Collections</a>
+          <a href="wishlist.html" aria-current="page">Wishlist</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="dressing.html" class="btn btn-primary">Shop Now</a>
+          <button class="cart-toggle" type="button" aria-label="Open shopping cart" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+            <span class="cart-count" aria-live="polite" hidden>0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container wishlist-page">
+      <p class="eyebrow">Saved for later</p>
+      <h1>Your wishlist</h1>
+      <p class="wishlist-intro">Your saved styles stay in this browser on this device.</p>
+      <div class="wishlist-grid" id="wishlistGrid" aria-live="polite"></div>
+      <p class="wishlist-empty" id="wishlistEmpty" hidden>You haven't saved any styles yet. Browse the collection to find a favourite.</p>
+      <a class="btn btn-primary" href="dressing.html">Explore collections</a>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="logo" href="index.html">Dress<span>Store</span></a>
+          <p>Everyday style, chosen with care.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="dressing.html">Collections</a></li>
+            <li><a href="help.html">Help &amp; policies</a></li>
+            <li><a href="about.html">Our Story</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Need a hand?</h4>
+          <ul>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="help.html#returns">Returns &amp; refunds</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">&copy; 2026 Dress Store. All rights reserved.</div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

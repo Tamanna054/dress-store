@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Contact Dress Store for help with products, sizing, orders and other questions."
+    />
+    <title>Contact Us | Dress Store</title>
+    <meta property="og:title" content="Contact Us | Dress Store" />
+    <meta property="og:description" content="Get help with products, sizing, orders and other questions." />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav-wrap">
+        <a class="logo" href="index.html" aria-label="Dress Store home">Dress<span>Store</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="dressing.html">Collections</a>
+          <a href="product-details.html">Shop</a>
+          <a href="about.html">About</a>
+          <a href="contact.html" aria-current="page">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="product-details.html" class="btn btn-primary">Shop Now</a>
+          <button class="cart-toggle" type="button" aria-label="Open shopping cart" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+            <span class="cart-count" aria-live="polite" hidden>0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="contact-heading">
+        <div class="container">
+          <p class="eyebrow">We'd love to hear from you</p>
+          <h1>How can we help?</h1>
+          <p>Questions about an outfit, your order or finding the right fit? Send us a note.</p>
+        </div>
+      </section>
+
+      <section class="contact-section">
+        <div class="container contact-layout">
+          <aside class="contact-aside">
+            <p class="eyebrow">Get in touch</p>
+            <h2>Let's find the right answer.</h2>
+            <p class="contact-aside-copy">
+              Share a few details and tell us what you need help with. The more
+              you tell us, the easier it is to point you in the right direction.
+            </p>
+            <div class="contact-topics">
+              <div class="contact-topic">
+                <span aria-hidden="true">01</span>
+                <div>
+                  <h3>Product &amp; fit</h3>
+                  <p>Questions about sizing, fabric or styling.</p>
+                </div>
+              </div>
+              <div class="contact-topic">
+                <span aria-hidden="true">02</span>
+                <div>
+                  <h3>Orders</h3>
+                  <p>Include your order details in your message.</p>
+                </div>
+              </div>
+              <div class="contact-topic">
+                <span aria-hidden="true">03</span>
+                <div>
+                  <h3>Everything else</h3>
+                  <p>Feedback and any other questions are welcome.</p>
+                </div>
+              </div>
+            </div>
+            <a class="contact-back-link" href="dressing.html">Browse the collection <span aria-hidden="true">&rarr;</span></a>
+          </aside>
+
+          <div class="contact-form-wrap">
+            <form class="contact-form" id="contactForm">
+              <div class="contact-form-heading">
+                <h2>Send us a message</h2>
+                <p>Fields marked with <span aria-hidden="true">*</span> are required.</p>
+              </div>
+              <div class="form-field">
+                <label for="contactName">Your name <span aria-hidden="true">*</span></label>
+                <input id="contactName" name="name" type="text" autocomplete="name" placeholder="e.g. Aisha Sharma" required />
+              </div>
+              <div class="form-field">
+                <label for="contactEmail">Email address <span aria-hidden="true">*</span></label>
+                <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+              </div>
+              <div class="form-field">
+                <label for="contactSubject">What is this about?</label>
+                <select id="contactSubject" name="subject">
+                  <option value="">Choose a topic</option>
+                  <option>Product or sizing question</option>
+                  <option>Order support</option>
+                  <option>Feedback</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="contactMessage">Your message <span aria-hidden="true">*</span></label>
+                <textarea id="contactMessage" name="message" rows="5" placeholder="Tell us how we can help..." required></textarea>
+              </div>
+              <button class="btn btn-primary contact-submit" type="submit">Send Message <span aria-hidden="true">&rarr;</span></button>
+              <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="logo" href="index.html">Dress<span>Store</span></a>
+          <p>Everyday style, chosen with care.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="dressing.html">Collections</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="product-details.html">Shop</a></li>
+            <li><a href="about.html">Our Story</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Need a hand?</h4>
+          <ul>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="help.html">Help &amp; policies</a></li>
+            <li><a href="index.html">Home</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">&copy; 2026 Dress Store. All rights reserved.</div>
+    </footer>
+
+    <script>
+      const contactForm = document.getElementById("contactForm");
+      const formFeedback = document.getElementById("formFeedback");
+
+      contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        formFeedback.textContent =
+          "The form is ready, but message delivery has not been connected yet.";
+      });
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>

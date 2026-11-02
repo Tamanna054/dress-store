@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore the Dress Store collection of kurtis, tops, denim and suits for everyday style and special occasions."
+    />
+    <title>Collections | Dress Store</title>
+    <meta property="og:title" content="Collections | Dress Store" />
+    <meta property="og:description" content="Shop thoughtfully selected kurtis, tops, denim and suits." />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav-wrap">
+        <a class="logo" href="index.html" aria-label="Dress Store home">Dress<span>Store</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="dressing.html" aria-current="page">Collections</a>
+          <a href="product-details.html">Shop</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="product-details.html" class="btn btn-primary">Shop Now</a>
+          <button class="cart-toggle" type="button" aria-label="Open shopping cart" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+            <span class="cart-count" aria-live="polite" hidden>0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="collection-hero">
+        <div class="container collection-hero-inner">
+          <div>
+            <p class="eyebrow">The Dress Store edit</p>
+            <h1>Find your kind of style.</h1>
+            <p>Easy favourites, thoughtful details and looks for every part of your day.</p>
+          </div>
+          <a class="collection-hero-link" href="#collection-products">Explore all styles <span aria-hidden="true">&darr;</span></a>
+        </div>
+      </section>
+
+      <section class="collection-section" id="collection-products">
+        <div class="container">
+          <div class="collection-toolbar">
+            <div>
+              <p class="eyebrow">Made to wear your way</p>
+              <h2>Shop the collection</h2>
+            </div>
+            <label class="collection-search">
+              <span class="visually-hidden">Search products</span>
+              <input id="collectionSearch" type="search" placeholder="Search styles..." autocomplete="off" list="productSuggestions" />
+              <datalist id="productSuggestions">
+                <option value="Floral Everyday Kurti"></option>
+                <option value="Essential Day Top"></option>
+                <option value="Classic Straight Jeans"></option>
+                <option value="Classic Occasion Suit"></option>
+                <option value="Soft Cotton Kurti"></option>
+                <option value="Weekend Relaxed Top"></option>
+                <option value="Modern Blue Denim"></option>
+                <option value="Festive Embroidered Suit"></option>
+                <option value="Printed Statement Kurti"></option>
+                <option value="Everyday Denim Jeans"></option>
+                <option value="Printed Weekend Top"></option>
+                <option value="Elegant Celebration Suit"></option>
+              </datalist>
+              <span aria-hidden="true">&#9906;</span>
+            </label>
+          </div>
+
+          <div class="collection-filters" role="group" aria-label="Filter products by category">
+            <button class="collection-filter active" type="button" data-filter="all" aria-pressed="true">All styles</button>
+            <button class="collection-filter" type="button" data-filter="kurti" aria-pressed="false">Kurtis</button>
+            <button class="collection-filter" type="button" data-filter="top" aria-pressed="false">Tops</button>
+            <button class="collection-filter" type="button" data-filter="jeans" aria-pressed="false">Jeans</button>
+            <button class="collection-filter" type="button" data-filter="suit" aria-pressed="false">Suits</button>
+            <label class="catalog-filter">
+              <span>Size</span>
+              <select id="sizeFilter" aria-label="Filter by size">
+                <option value="">All sizes</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+              </select>
+            </label>
+            <label class="catalog-filter">
+              <span>Color</span>
+              <select id="colorFilter" aria-label="Filter by color">
+                <option value="">All colors</option>
+                <option value="Blue">Blue</option>
+                <option value="Black">Black</option>
+                <option value="Cream">Cream</option>
+                <option value="Green">Green</option>
+                <option value="Pink">Pink</option>
+                <option value="White">White</option>
+              </select>
+            </label>
+            <label class="catalog-filter">
+              <span>Brand</span>
+              <select id="brandFilter" aria-label="Filter by brand">
+                <option value="">All brands</option>
+                <option value="Everyday Edit">Everyday Edit</option>
+                <option value="Festive Edit">Festive Edit</option>
+              </select>
+            </label>
+            <label class="catalog-filter">
+              <span>Price</span>
+              <select id="priceFilter" aria-label="Filter by maximum price">
+                <option value="">Any price</option>
+                <option value="750">Up to ₹750</option>
+                <option value="1000">Up to ₹1,000</option>
+                <option value="1500">Up to ₹1,500</option>
+                <option value="2000">Up to ₹2,000</option>
+              </select>
+            </label>
+            <p class="collection-count" id="collectionCount" aria-live="polite">12 styles</p>
+            <label class="collection-sort">
+              <span>Sort by</span>
+              <select id="collectionSort" aria-label="Sort products">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="name">Name: A to Z</option>
+              </select>
+            </label>
+            <button class="clear-filters" id="clearFilters" type="button">Clear filters</button>
+          </div>
+
+          <div class="collection-grid" id="collectionGrid">
+            <article class="collection-card" data-category="kurti" data-name="floral everyday kurti" data-price="599" data-sizes="S M L XL" data-color="Pink" data-brand="Everyday Edit">
+              <a class="collection-image" href="product-details.html" aria-label="View Floral Everyday Kurti">
+                <img src="kurti1.webp" alt="Floral everyday kurti" loading="lazy" decoding="async" />
+                <span class="collection-tag">Everyday</span>
+              </a>
+              <div class="collection-card-body">
+                <p class="collection-category">Kurti</p>
+                <h3><a href="product-details.html">Floral Everyday Kurti</a></h3>
+                <div class="collection-card-bottom"><span>₹599</span><a href="product-details.html" aria-label="View Floral Everyday Kurti">View style <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </article>
+            <article class="collection-card" data-category="top" data-name="essential day top" data-price="499" data-sizes="S M L XL" data-color="White" data-brand="Everyday Edit">
+              <a class="collection-image" href="product-details.html" aria-label="View Essential Day Top">
+                <img src="top1.webp" alt="Essential day top" loading="lazy" decoding="async" />
+                <span class="collection-tag">New in</span>
+              </a>
+              <div class="collection-card-body">
+                <p class="collection-category">Top</p>
+                <h3><a href="product-details.html">Essential Day Top</a></h3>
+                <div class="collection-card-bottom"><span>₹499</span><a href="product-details.html" aria-label="View Essential Day Top">View style <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </article>
+            <article class="collection-card" data-category="jeans" data-name="classic straight jeans" data-price="1199" data-sizes="S M L XL" data-color="Blue" data-brand="Everyday Edit">
+              <a class="collection-image" href="product-details.html" aria-label="View Classic Straight Jeans">
+                <img src="jeans1.webp" alt="Classic straight jeans" loading="lazy" decoding="async" />
+                <span class="collection-tag">Bestseller</span>
+              </a>
+              <div class="collection-card-body">
+                <p class="collection-category">Jeans</p>
+                <h3><a href="product-details.html">Classic Straight Jeans</a></h3>
+                <div class="collection-card-bottom"><span>₹1,199</span><a href="product-details.html" aria-label="View Classic Straight Jeans">View style <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </article>
+            <article class="collection-card" data-category="suit" data-name="classic occasion suit" data-price="1399" data-sizes="S M L XL" data-color="Cream" data-brand="Festive Edit">
+              <a class="collection-image" href="product-details.html" aria-label="View Classic Occasion Suit">
+                <img src="suit1.webp" alt="Classic occasion suit" loading="lazy" decoding="async" />
+                <span class="collection-tag">Occasion</span>
+              </a>
+              <div class="collection-card-body">
+                <p class="collection-category">Suit</p>
+                <h3><a href="product-details.html">Classic Occasion Suit</a></h3>
+                <div class="collection-card-bottom"><span>₹1,399</span><a href="product-details.html" aria-label="View Classic Occasion Suit">View style <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </article>
+            <article class="collection-card" data-category="kurti" data-name="soft cotton kurti" data-price="799" data-sizes="S M L XL" data-color="Green" data-brand="Everyday Edit">
+              <a class="collection-image" href="product-details.html" aria-label="View Soft Cotton Kurti">
+                <img src="kurti 2.avif" alt="Soft cotton kurti" loading="lazy" decoding="async" />
+                <span class="collection-tag">Comfort fit</span>
+              </a>
+              <div class="collection-card-body">
+                <p class="collection-category">Kurti</p>
+                <h3><a href="product-details.html">Soft Cotton Kurti</a></h3>
+                <div class="collection-card-bottom"><span>₹799</span><a href="product-details.html" aria-label="View Soft Cotton Kurti">View style <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </article>
+            <article class="collection-card" data-category="top" data-name="weekend relaxed top" data-price="899" data-sizes="S M L XL" data-color="Black" data-brand="Everyday Edit">
+              <a class="collection-image" href="product-details.html" aria-label="View Weekend Relaxed Top">
+                <img src="top2.webp" alt="Weekend relaxed top" loading="lazy" decoding="async" />
+                <span class="collection-tag">Easy wear</span>
+              </a>
+              <div class="collection-card-body">
+                <p class="collection-category">Top</p>
+                <h3><a href="product-details.html">Weekend Relaxed Top</a></h3>
+                <div class="collection-card-bottom"><span>₹899</span><a href="product-details.html" aria-label="View Weekend Relaxed Top">View style <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </article>
+            <article class="collection-card" data-category="jeans" data-name="modern blue denim" data-price="999" data-sizes="S M L XL" data-color="Blue" data-brand="Everyday Edit">
+              <a class="collection-image" href="product-details.html" aria-label="View Modern Blue Denim">
+                <img src="jens3.webp" alt="Modern blue denim jeans" loading="lazy" decoding="async" />
+                <span class="collection-tag">All-day fit</span>
+              </a>
+              <div class="collection-card-body">
+                <p class="collection-category">Jeans</p>
+                <h3><a href="product-details.html">Modern Blue Denim</a></h3>
+                <div class="collection-card-bottom"><span>₹999</span><a href="product-details.html" aria-label="View Modern Blue Denim">View style <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </article>
+            <article class="collection-card" data-category="suit" data-name="festive embroidered suit" data-price="1599" data-sizes="S M L XL" data-color="Pink" data-brand="Festive Edit">
+              <a class="collection-image" href="product-details.html" aria-label="View Festive Embroidered Suit">
+                <img src="suit2.webp" alt="Festive embroidered suit" loading="lazy" decoding="async" />
+                <span class="collection-tag">Festive edit</span>
+              </a>
+              <div class="collection-card-body">
+                <p class="collection-category">Suit</p>
+                <h3><a href="product-details.html">Festive Embroidered Suit</a></h3>
+                <div class="collection-card-bottom"><span>₹1,599</span><a href="product-details.html" aria-label="View Festive Embroidered Suit">View style <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </article>
+            <article class="collection-card" data-category="kurti" data-name="printed statement kurti" data-price="599" data-sizes="S M L XL" data-color="Blue" data-brand="Everyday Edit">
+              <a class="collection-image" href="product-details.html" aria-label="View Printed Statement Kurti">
+                <img src="kurti3.avif" alt="Printed statement kurti" loading="lazy" decoding="async" />
+                <span class="collection-tag">Just arrived</span>
+              </a>
+              <div class="collection-card-body">
+                <p class="collection-category">Kurti</p>
+                <h3><a href="product-details.html">Printed Statement Kurti</a></h3>
+                <div class="collection-card-bottom"><span>₹599</span><a href="product-details.html" aria-label="View Printed Statement Kurti">View style <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </article>
+            <article class="collection-card" data-category="jeans" data-name="everyday denim jeans" data-price="899" data-sizes="S M L XL" data-color="Blue" data-brand="Everyday Edit">
+              <a class="collection-image" href="product-details.html" aria-label="View Everyday Denim Jeans">
+                <img src="jens2.webp" alt="Everyday denim jeans" loading="lazy" decoding="async" />
+                <span class="collection-tag">Everyday</span>
+              </a>
+              <div class="collection-card-body">
+                <p class="collection-category">Jeans</p>
+                <h3><a href="product-details.html">Everyday Denim Jeans</a></h3>
+                <div class="collection-card-bottom"><span>₹899</span><a href="product-details.html" aria-label="View Everyday Denim Jeans">View style <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </article>
+            <article class="collection-card" data-category="top" data-name="printed weekend top" data-price="599" data-sizes="S M L XL" data-color="Cream" data-brand="Everyday Edit">
+              <a class="collection-image" href="product-details.html" aria-label="View Printed Weekend Top">
+                <img src="top3.webp" alt="Printed weekend top" loading="lazy" decoding="async" />
+                <span class="collection-tag">Fresh pick</span>
+              </a>
+              <div class="collection-card-body">
+                <p class="collection-category">Top</p>
+                <h3><a href="product-details.html">Printed Weekend Top</a></h3>
+                <div class="collection-card-bottom"><span>₹599</span><a href="product-details.html" aria-label="View Printed Weekend Top">View style <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </article>
+            <article class="collection-card" data-category="suit" data-name="elegant celebration suit" data-price="1999" data-sizes="S M L XL" data-color="Green" data-brand="Festive Edit">
+              <a class="collection-image" href="product-details.html" aria-label="View Elegant Celebration Suit">
+                <img src="suit3.webp" alt="Elegant celebration suit" loading="lazy" decoding="async" />
+                <span class="collection-tag">Occasion</span>
+              </a>
+              <div class="collection-card-body">
+                <p class="collection-category">Suit</p>
+                <h3><a href="product-details.html">Elegant Celebration Suit</a></h3>
+                <div class="collection-card-bottom"><span>₹1,999</span><a href="product-details.html" aria-label="View Elegant Celebration Suit">View style <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </article>
+          </div>
+          <p class="collection-empty" id="collectionEmpty" hidden>No styles match your search. Try another name or category.</p>
+        </div>
+      </section>
+
+      <section class="collection-cta">
+        <div class="container collection-cta-inner">
+          <div>
+            <p class="eyebrow">Need a little help?</p>
+            <h2>We're happy to help you find your fit.</h2>
+          </div>
+          <a href="contact.html" class="btn btn-primary">Contact Us</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="logo" href="index.html">Dress<span>Store</span></a>
+          <p>Everyday style, chosen with care.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="dressing.html">Collections</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="product-details.html">Shop</a></li>
+            <li><a href="about.html">Our Story</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Need a hand?</h4>
+          <ul>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="help.html">Help &amp; policies</a></li>
+            <li><a href="index.html">Home</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">&copy; 2026 Dress Store. All rights reserved.</div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      const collectionCards = [...document.querySelectorAll(".collection-card")];
+      const collectionGrid = document.getElementById("collectionGrid");
+      const filterButtons = [...document.querySelectorAll(".collection-filter")];
+      const searchInput = document.getElementById("collectionSearch");
+      const resultCount = document.getElementById("collectionCount");
+      const emptyMessage = document.getElementById("collectionEmpty");
+      const sortSelect = document.getElementById("collectionSort");
+      const sizeFilter = document.getElementById("sizeFilter");
+      const colorFilter = document.getElementById("colorFilter");
+      const brandFilter = document.getElementById("brandFilter");
+      const priceFilter = document.getElementById("priceFilter");
+      const clearFiltersButton = document.getElementById("clearFilters");
+      const requestedCategory = new URLSearchParams(window.location.search).get("category");
+      let activeFilter = filterButtons.some((button) => button.dataset.filter === requestedCategory)
+        ? requestedCategory
+        : "all";
+
+      filterButtons.forEach((button) => {
+        const isActive = button.dataset.filter === activeFilter;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+
+      function updateCollection() {
+        const searchTerm = searchInput.value.trim().toLowerCase();
+        const visibleCards = [];
+
+        collectionCards.forEach((card) => {
+          const matchesCategory = activeFilter === "all" || card.dataset.category === activeFilter;
+          const searchableText = `${card.dataset.name} ${card.dataset.category} ${card.dataset.brand}`.toLowerCase();
+          const matchesSearch = searchableText.includes(searchTerm);
+          const sizes = (card.dataset.sizes || "").split(/\s+/);
+          const matchesSize = !sizeFilter.value || sizes.includes(sizeFilter.value);
+          const matchesColor = !colorFilter.value || card.dataset.color === colorFilter.value;
+          const matchesBrand = !brandFilter.value || card.dataset.brand === brandFilter.value;
+          const matchesPrice = !priceFilter.value || Number(card.dataset.price) <= Number(priceFilter.value);
+          const isVisible = matchesCategory && matchesSearch && matchesSize &&
+            matchesColor && matchesBrand && matchesPrice;
+          card.hidden = !isVisible;
+          if (isVisible) {
+            visibleCards.push(card);
+          }
+        });
+
+        const sortMode = sortSelect.value;
+        if (sortMode !== "featured") {
+          visibleCards.sort((first, second) => {
+            if (sortMode === "price-asc") return Number(first.dataset.price) - Number(second.dataset.price);
+            if (sortMode === "price-desc") return Number(second.dataset.price) - Number(first.dataset.price);
+            return first.dataset.name.localeCompare(second.dataset.name);
+          });
+        }
+        visibleCards.forEach((card) => collectionGrid.appendChild(card));
+
+        resultCount.textContent = `${visibleCards.length} ${visibleCards.length === 1 ? "style" : "styles"}`;
+        emptyMessage.hidden = visibleCards.length > 0;
+      }
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          activeFilter = button.dataset.filter;
+          filterButtons.forEach((filterButton) => {
+            const isActive = filterButton === button;
+            filterButton.classList.toggle("active", isActive);
+            filterButton.setAttribute("aria-pressed", String(isActive));
+          });
+          updateCollection();
+        });
+      });
+
+      searchInput.addEventListener("input", updateCollection);
+      sortSelect.addEventListener("change", updateCollection);
+      [sizeFilter, colorFilter, brandFilter, priceFilter].forEach((filter) => {
+        filter.addEventListener("change", updateCollection);
+      });
+      clearFiltersButton.addEventListener("click", () => {
+        activeFilter = "all";
+        searchInput.value = "";
+        sizeFilter.value = "";
+        colorFilter.value = "";
+        brandFilter.value = "";
+        priceFilter.value = "";
+        sortSelect.value = "featured";
+        filterButtons.forEach((button) => {
+          const isActive = button.dataset.filter === "all";
+          button.classList.toggle("active", isActive);
+          button.setAttribute("aria-pressed", String(isActive));
+        });
+        updateCollection();
+        searchInput.focus();
+      });
+      updateCollection();
+    </script>
+  </body>
+</html>

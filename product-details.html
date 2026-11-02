@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dress Store | Product Details</title>
+    <meta
+      name="description"
+      content="Explore premium kurtis, dresses, tops, jeans and festive wear with elegant product details and comfortable shopping experience."
+    />
+    <meta property="og:title" content="Elegant Floral Kurti | Dress Store" />
+    <meta property="og:description" content="Discover a comfortable floral kurti with an easy fit and thoughtful details." />
+    <meta property="og:type" content="product" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="product-page">
+    <header class="topbar">
+      <div class="container nav-wrap">
+        <a class="logo" href="index.html" aria-label="Dress Store home">Dress<span>Store</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="dressing.html">Collections</a>
+          <a href="product-details.html">Shop</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="dressing.html" class="btn btn-primary">Shop Collection</a>
+          <button class="cart-toggle" type="button" aria-label="Open shopping cart" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+            <span class="cart-count" aria-live="polite" hidden>0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="product-hero">
+        <div class="container product-layout">
+          <div class="product-gallery">
+            <div class="main-product-image">
+              <button type="button" class="product-image-zoom" aria-label="Zoom product image" aria-pressed="false">
+                <img src="kurti1.webp" alt="Floral elegant kurti" id="mainProductImage" />
+              </button>
+            </div>
+            <div class="thumb-row">
+              <button type="button" class="gallery-thumb active" data-image="kurti1.webp" aria-label="Show kurti front view" aria-pressed="true"><img src="kurti1.webp" alt="" loading="lazy" /></button>
+              <button type="button" class="gallery-thumb" data-image="kurti 2.avif" aria-label="Show kurti back view" aria-pressed="false"><img src="kurti 2.avif" alt="" loading="lazy" /></button>
+              <button type="button" class="gallery-thumb" data-image="kurti3.avif" aria-label="Show kurti detail view" aria-pressed="false"><img src="kurti3.avif" alt="" loading="lazy" /></button>
+            </div>
+          </div>
+
+          <div class="product-info">
+            <span class="badge">Best Seller</span>
+            <h1>Elegant Floral Kurti</h1>
+
+            <div class="rating-row">
+              <span class="stars">★★★★★</span>
+              <span>4.9 rating</span>
+              <span class="rating-count">1,620 reviews</span>
+            </div>
+
+            <div class="price-row">
+              <div class="price-wrap">
+                <span class="current-price">₹799</span>
+                <span class="old-price">₹1,299</span>
+              </div>
+              <span class="discount">38% off</span>
+            </div>
+
+            <p class="product-description">
+              A perfect everyday kurti with breathable fabric, elegant fit, and a
+              soft floral pattern designed for comfort and effortless style.
+            </p>
+
+            <div class="option-group">
+              <div class="option-header">
+                <span>Size</span>
+                <button class="size-guide-trigger" type="button" aria-haspopup="dialog" aria-controls="sizeGuideDialog">Size Guide</button>
+              </div>
+              <div class="option-buttons size-options">
+                <button type="button" class="size-btn" aria-pressed="false">S</button>
+                <button type="button" class="size-btn active" aria-pressed="true">M</button>
+                <button type="button" class="size-btn" aria-pressed="false">L</button>
+                <button type="button" class="size-btn" aria-pressed="false">XL</button>
+              </div>
+            </div>
+
+            <div class="option-group">
+              <div class="option-header">
+                <span>Color</span>
+              </div>
+              <div class="option-buttons color-options">
+                <button type="button" class="color-btn active" data-color="Pink" aria-label="Pink" aria-pressed="true" style="--swatch:#e9a4b4"></button>
+                <button type="button" class="color-btn" data-color="Blue" aria-label="Blue" aria-pressed="false" style="--swatch:#88a7d5"></button>
+                <button type="button" class="color-btn" data-color="Black" aria-label="Black" aria-pressed="false" style="--swatch:#2d2d2d"></button>
+                <button type="button" class="color-btn" data-color="Cream" aria-label="Cream" aria-pressed="false" style="--swatch:#f0e3d0"></button>
+              </div>
+            </div>
+
+            <div class="purchase-row">
+              <div class="quantity-box" aria-label="Quantity selector">
+                <button type="button" class="qty-btn" data-action="decrease">−</button>
+                <input type="number" value="1" min="1" max="10" readonly />
+                <button type="button" class="qty-btn" data-action="increase">+</button>
+              </div>
+
+              <button type="button" class="btn btn-primary big-btn add-cart-btn">Add to Bag</button>
+            </div>
+
+            <div class="buy-actions">
+              <button type="button" class="btn btn-secondary buy-now-btn">Buy Now</button>
+              <button type="button" class="wishlist-btn">♡ Wishlist</button>
+            </div>
+
+            <div class="info-cards">
+              <div class="info-card">
+                <strong>Free delivery</strong>
+                <span>On order above ₹999</span>
+              </div>
+              <div class="info-card">
+                <strong>Easy returns</strong>
+                <span>14 days hassle-free</span>
+              </div>
+              <div class="info-card">
+                <strong>Payment by arrangement</strong>
+                <span>No card details collected here</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <dialog class="size-guide-dialog" id="sizeGuideDialog" aria-labelledby="sizeGuideTitle">
+        <div class="size-guide-content">
+          <div class="size-guide-heading">
+            <div>
+              <p class="eyebrow">Find your fit</p>
+              <h2 id="sizeGuideTitle">Kurti size guide</h2>
+            </div>
+            <button type="button" class="size-guide-close" aria-label="Close size guide">&times;</button>
+          </div>
+          <p>Measurements are garment measurements in inches. If you're between sizes, choose the larger size.</p>
+          <div class="size-table-wrap">
+            <table>
+              <thead><tr><th>Size</th><th>Bust</th><th>Waist</th><th>Length</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">S</th><td>36</td><td>32</td><td>44</td></tr>
+                <tr><th scope="row">M</th><td>38</td><td>34</td><td>44</td></tr>
+                <tr><th scope="row">L</th><td>40</td><td>36</td><td>45</td></tr>
+                <tr><th scope="row">XL</th><td>42</td><td>38</td><td>45</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </dialog>
+
+      <section class="details-section">
+        <div class="container details-grid">
+          <div class="detail-panel">
+            <h2>Product details</h2>
+            <ul>
+              <li>Premium cotton blend fabric for all-day comfort</li>
+              <li>Elegant floral print with a flattering fit</li>
+              <li>Lightweight and breathable for daily wear</li>
+              <li>Soft button placket and comfortable sleeves</li>
+              <li>Available in multiple sizes and colors</li>
+            </ul>
+          </div>
+
+          <div class="detail-panel">
+            <h2>Customer reviews</h2>
+            <div class="review-box">
+              <div class="review-top">
+                <strong>Rahul S.</strong>
+                <span>★★★★★</span>
+              </div>
+              <p>
+                “Very comfortable and looks premium. The fabric feels soft and the
+                fit is perfect for daily use.”
+              </p>
+            </div>
+            <div class="review-box">
+              <div class="review-top">
+                <strong>Pooja R.</strong>
+                <span>★★★★★</span>
+              </div>
+              <p>
+                “Beautiful design, excellent quality, and quick delivery. Highly
+                recommended.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="related-products">
+        <div class="container">
+          <div class="section-head">
+            <p>You may also like</p>
+            <h2>Recommended styles</h2>
+          </div>
+
+          <div class="related-grid">
+            <article class="related-card">
+              <img src="top1.webp" alt="Casual top" loading="lazy" decoding="async" />
+              <div class="related-body">
+                <h3>Trend Top</h3>
+                <p>₹499</p>
+              </div>
+            </article>
+
+            <article class="related-card">
+              <img src="jens3.webp" alt="Modern blue jeans" loading="lazy" decoding="async" />
+              <div class="related-body">
+                <h3>Classic Denim</h3>
+                <p>₹1,099</p>
+              </div>
+            </article>
+
+            <article class="related-card">
+              <img src="suit1.webp" alt="Festive occasion suit" loading="lazy" decoding="async" />
+              <div class="related-body">
+                <h3>Festive Suit</h3>
+                <p>₹1,499</p>
+              </div>
+            </article>
+
+            <article class="related-card">
+              <img src="kurti3.avif" alt="Printed designer kurti" loading="lazy" decoding="async" />
+              <div class="related-body">
+                <h3>Designer Kurti</h3>
+                <p>₹899</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="logo">Dress<span>Store</span></div>
+          <p>Modern fashion for women who love confidence, comfort and style.</p>
+        </div>
+        <div>
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dressing.html">Collections</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="product-details.html">Shop</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>+91 98765 43210</li>
+            <li>hello@dressstore.com</li>
+            <li>Delhi, India</li>
+            <li><a href="help.html">Help &amp; policies</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 DressStore. All rights reserved.</div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
