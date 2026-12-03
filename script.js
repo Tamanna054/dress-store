@@ -1,5 +1,6 @@
 const CART_STORAGE_KEY = "dressStoreCart";
 const WISHLIST_STORAGE_KEY = "dressStoreWishlist";
+const ORDERS_STORAGE_KEY = "dressStoreDemoOrders";
 const STORE_WHATSAPP_NUMBER = "";
 const FEATURED_PRODUCT = {
   id: "featured-floral-kurti",
@@ -40,6 +41,7 @@ let previouslyFocusedElement = null;
 let isCheckoutMode = false;
 let appliedCoupon = "";
 let couponDiscountRate = 0;
+let completedOrder = null;
 
 const cartModal = document.createElement("div");
 cartModal.className = "cart-modal";
@@ -57,11 +59,15 @@ cartModal.innerHTML = `
     <form class="order-checkout" id="orderCheckoutForm" hidden>
       <div class="order-checkout-heading">
         <h3>Delivery details</h3>
-        <p>We will send your order request to the store on WhatsApp.</p>
+        <p>Enter your details to try the demo checkout.</p>
       </div>
       <label class="checkout-field">
         <span>Full name</span>
         <input name="name" type="text" autocomplete="name" required />
+      </label>
+      <label class="checkout-field">
+        <span>Email address</span>
+        <input name="email" type="email" autocomplete="email" required />
       </label>
       <label class="checkout-field">
         <span>Mobile number</span>
@@ -72,16 +78,24 @@ cartModal.innerHTML = `
         <textarea name="address" rows="3" autocomplete="street-address" required></textarea>
       </label>
       <label class="checkout-field">
-        <span>Payment preference</span>
+        <span>Payment method</span>
         <select name="payment" required>
-          <option value="UPI after order confirmation" selected>UPI (store will share payment details)</option>
-          <option value="Card payment link">Card (request a secure payment link)</option>
+          <option value="UPI" selected>UPI (demo gateway)</option>
+          <option value="Card">Card (demo gateway)</option>
           <option value="Cash on delivery">Cash on delivery</option>
         </select>
       </label>
-      <p class="checkout-note">No card details are collected here. The store will confirm availability, delivery charges and payment instructions with you.</p>
+      <p class="checkout-note">Demo only: no money is charged and no card details are collected. Real payment and order processing are not connected.</p>
       <p class="checkout-feedback" role="status" aria-live="polite"></p>
     </form>
+    <section class="order-confirmation" aria-live="polite" hidden>
+      <p class="order-confirmation-icon" aria-hidden="true">✓</p>
+      <h3>Demo order placed</h3>
+      <p class="order-confirmation-reference"></p>
+      <p class="order-confirmation-payment"></p>
+      <p class="order-confirmation-notice"></p>
+      <a class="order-confirmation-whatsapp" target="_blank" rel="noopener" hidden>Send order to store on WhatsApp</a>
+    </section>
     <footer class="cart-dialog-footer">
       <div class="coupon-entry">
         <label for="couponCode">Have a coupon?</label>
@@ -95,7 +109,7 @@ cartModal.innerHTML = `
       <div class="cart-total-row cart-discount-row" hidden><span>Coupon discount</span><strong class="cart-discount">−₹0</strong></div>
       <div class="cart-total-row"><span>Total</span><strong class="cart-total">₹0</strong></div>
       <button class="btn btn-primary cart-order-start" type="button">Proceed to checkout</button>
-      <button class="btn btn-primary cart-submit-order" type="submit" form="orderCheckoutForm" hidden>Send order on WhatsApp</button>
+      <button class="btn btn-primary cart-submit-order" type="submit" form="orderCheckoutForm" hidden>Complete demo order</button>
       <button class="btn btn-secondary cart-order-back" type="button" hidden>Back to bag</button>
       <button class="btn btn-primary cart-continue" type="button">Continue shopping</button>
     </footer>
@@ -436,17 +450,20 @@ function updateCartCheckoutView() {
   const itemsContainer = cartModal.querySelector(".cart-items");
   const checkoutForm = cartModal.querySelector("#orderCheckoutForm");
   const feedback = checkoutForm.querySelector(".checkout-feedback");
-  itemsContainer.hidden = isCheckoutMode;
-  checkoutForm.hidden = !isCheckoutMode || !hasItems;
-  cartModal.querySelector(".cart-order-start").hidden = isCheckoutMode || !hasItems;
-  cartModal.querySelector(".cart-submit-order").hidden = !isCheckoutMode || !hasItems;
-  cartModal.querySelector(".cart-order-back").hidden = !isCheckoutMode || !hasItems;
-  cartModal.querySelector(".cart-continue").hidden = isCheckoutMode;
+  const isComplete = completedOrder !== null;
+  itemsContainer.hidden = isCheckoutMode || isComplete;
+  checkoutForm.hidden = !isCheckoutMode || !hasItems || isComplete;
+  cartModal.querySelector(".order-confirmation").hidden = !isComplete;
+  cartModal.querySelector(".cart-order-start").hidden = isCheckoutMode || !hasItems || isComplete;
+  cartModal.querySelector(".cart-submit-order").hidden = !isCheckoutMode || !hasItems || isComplete;
+  cartModal.querySelector(".cart-order-back").hidden = !isCheckoutMode || !hasItems || isComplete;
+  cartModal.querySelector(".cart-continue").hidden = isCheckoutMode && !isComplete;
   if (!isCheckoutMode) feedback.textContent = "";
 }
 
 function showCart() {
   isCheckoutMode = false;
+  completedOrder = null;
   cartModal.querySelector("#orderCheckoutForm").reset();
   renderCart();
   previouslyFocusedElement = document.activeElement;
@@ -506,15 +523,15 @@ cartModal.querySelector(".cart-order-start").addEventListener("click", () => {
 });
 cartModal.querySelector(".cart-order-back").addEventListener("click", () => {
   isCheckoutMode = false;
+  completedOrder = null;
   updateCartCheckoutView();
   cartModal.querySelector(".cart-order-start").focus();
 });
 cartModal.querySelector("#orderCheckoutForm").addEventListener("submit", (event) => {
   event.preventDefault();
   const feedback = cartModal.querySelector(".checkout-feedback");
-  const phoneNumber = STORE_WHATSAPP_NUMBER.replace(/\D/g, "");
-  if (!phoneNumber) {
-    feedback.textContent = "WhatsApp order setup is incomplete. Please contact the store to place your order.";
+  if (cart.length === 0) {
+    feedback.textContent = "Your bag is empty. Add an item before placing an order.";
     return;
   }
 
@@ -522,35 +539,88 @@ cartModal.querySelector("#orderCheckoutForm").addEventListener("submit", (event)
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const discount = Math.round(subtotal * couponDiscountRate);
   const total = subtotal - discount;
-  const orderReference = `DS-${Date.now()}`;
-  const itemLines = cart.map((item, index) => {
-    const variant = [item.size && `Size: ${item.size}`, item.color && `Color: ${item.color}`]
-      .filter(Boolean)
-      .join(", ");
-    return `${index + 1}. ${item.name} (${variant || "Standard"}) x ${item.quantity} — ₹${item.price * item.quantity}`;
-  });
-  const message = [
-    "Namaste Dress Store, I would like to place an order.",
-    `Order reference: ${orderReference}`,
-    `Name: ${formData.get("name")}`,
-    `Mobile: ${formData.get("phone")}`,
-    `Delivery address: ${formData.get("address")}`,
-    `Payment preference: ${formData.get("payment")}`,
-    "",
-    "Items:",
-    ...itemLines,
-    `Items total: ₹${subtotal}`,
-    ...(discount ? [`Coupon (${appliedCoupon}): −₹${discount}`] : []),
-    `Order total: ₹${total}`,
-    "Please confirm availability, delivery charges and payment details."
-  ].join("\n");
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-  const whatsappWindow = window.open(whatsappUrl, "_blank");
-  if (whatsappWindow) {
-    whatsappWindow.opener = null;
-  } else {
-    window.location.assign(whatsappUrl);
+  const orderReference = `DS-${Date.now().toString(36).toUpperCase()}`;
+  const paymentMethod = String(formData.get("payment"));
+  const paymentStatus = paymentMethod === "Cash on delivery"
+    ? "Payment due on delivery."
+    : `Demo ${paymentMethod} payment approved — no charge was made.`;
+  const order = {
+    reference: orderReference,
+    createdAt: new Date().toISOString(),
+    items: cart.map(({ id, name, price, quantity, size, color }) => ({
+      id, name, price, quantity, size: size || "", color: color || ""
+    })),
+    subtotal,
+    discount,
+    total,
+    paymentMethod,
+    paymentStatus
+  };
+
+  try {
+    const savedOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || "[]");
+    if (!Array.isArray(savedOrders)) {
+      throw new TypeError("Saved demo orders must be an array.");
+    }
+    localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify([...savedOrders, order].slice(-25)));
+  } catch (error) {
+    console.error("Could not save the demo order.", error);
+    feedback.textContent = "The demo order could not be saved in this browser. Please try again.";
+    return;
   }
+
+  completedOrder = {
+    reference: orderReference,
+    email: String(formData.get("email")),
+    phone: String(formData.get("phone")),
+    paymentStatus
+  };
+  isCheckoutMode = false;
+  cart = [];
+  const cartWasCleared = saveCart();
+  appliedCoupon = "";
+  couponDiscountRate = 0;
+  cartModal.querySelector("#couponCode").value = "";
+  cartModal.querySelector(".coupon-feedback").textContent = "";
+  cartModal.querySelector(".cart-subtotal").textContent = "₹0";
+  cartModal.querySelector(".cart-total").textContent = "₹0";
+  cartModal.querySelector(".cart-discount-row").hidden = true;
+  cartModal.querySelector(".order-confirmation-reference").textContent =
+    `Reference: ${completedOrder.reference} · Total: ₹${total}`;
+  cartModal.querySelector(".order-confirmation-payment").textContent = paymentStatus;
+  cartModal.querySelector(".order-confirmation-notice").textContent =
+    `Email/SMS preview for ${completedOrder.email} and ${completedOrder.phone}: this is a local demo only. No email or text message was sent; real delivery needs a store server and messaging provider.${cartWasCleared ? "" : " Your order is saved, but the old bag could not be cleared from this browser."}`;
+  const whatsappLink = cartModal.querySelector(".order-confirmation-whatsapp");
+  const storePhone = STORE_WHATSAPP_NUMBER.replace(/\D/g, "");
+  whatsappLink.hidden = !storePhone;
+  if (storePhone) {
+    const itemLines = order.items.map((item, index) =>
+      `${index + 1}. ${item.name} x ${item.quantity} — ₹${item.price * item.quantity}`
+    );
+    const message = [
+      "Namaste Dress Store, I would like to place an order.",
+      `Order reference: ${orderReference}`,
+      `Name: ${formData.get("name")}`,
+      `Email: ${formData.get("email")}`,
+      `Mobile: ${formData.get("phone")}`,
+      `Delivery address: ${formData.get("address")}`,
+      `Payment method: ${paymentMethod}`,
+      "",
+      "Items:",
+      ...itemLines,
+      `Items total: ₹${subtotal}`,
+      ...(discount ? [`Coupon (${appliedCoupon}): −₹${discount}`] : []),
+      `Order total: ₹${total}`
+    ].join("\n");
+    whatsappLink.href = `https://wa.me/${storePhone}?text=${encodeURIComponent(message)}`;
+    const whatsappWindow = window.open(whatsappLink.href, "_blank");
+    if (whatsappWindow) whatsappWindow.opener = null;
+  } else {
+    whatsappLink.removeAttribute("href");
+  }
+  updateCartCount();
+  updateProductCartButton();
+  updateCartCheckoutView();
 });
 cartModal.addEventListener("click", (event) => {
   if (event.target === cartModal) hideCart();

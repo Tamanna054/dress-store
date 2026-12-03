@@ -3323,4 +3323,109 @@ body {
   }
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.container,
+.nav-wrap,
+.hero-inner,
+.product-layout,
+.collection-toolbar,
+.footer-grid {
+  min-width: 0;
+}
+
+.order-confirmation {
+  overflow-y: auto;
+  padding: 28px 26px;
+  text-align: center;
+}
+
+.order-confirmation[hidden] {
+  display: none;
+}
+
+.order-confirmation-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 12px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e9f6ec;
+  color: #267343;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.order-confirmation h3 {
+  margin-bottom: 8px;
+  color: var(--dark);
+}
+
+.order-confirmation-reference,
+.order-confirmation-payment {
+  margin-bottom: 8px;
+  color: var(--dark);
+  font-weight: 700;
+}
+
+.order-confirmation-notice {
+  color: var(--muted);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.order-confirmation-whatsapp {
+  display: inline-flex;
+  margin-top: 14px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #e9f6ec;
+  color: #267343;
+  font-weight: 700;
+}
+
+.order-confirmation-whatsapp[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .nav-wrap {
+    flex-wrap: wrap;
+  }
+
+  .main-nav {
+    display: flex;
+    width: 100%;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+    overflow: visible;
+    padding: 5px 0 8px;
+  }
+
+  .main-nav a {
+    flex: 0 1 auto;
+    white-space: nowrap;
+  }
+
+  .cart-modal {
+    padding: 12px;
+  }
+
+  .cart-dialog {
+    max-height: min(760px, calc(100dvh - 24px));
+    border-radius: 16px;
+  }
+
+  .order-confirmation {
+    padding: 22px 18px;
+  }
+}
+
     
