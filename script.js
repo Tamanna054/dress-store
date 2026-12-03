@@ -451,7 +451,7 @@ function updateCartCheckoutView() {
   const checkoutForm = cartModal.querySelector("#orderCheckoutForm");
   const feedback = checkoutForm.querySelector(".checkout-feedback");
   const isComplete = completedOrder !== null;
-  itemsContainer.hidden = isCheckoutMode || isComplete;
+  itemsContainer.hidden = isComplete;
   checkoutForm.hidden = !isCheckoutMode || !hasItems || isComplete;
   cartModal.querySelector(".order-confirmation").hidden = !isComplete;
   cartModal.querySelector(".cart-order-start").hidden = isCheckoutMode || !hasItems || isComplete;
